@@ -149,22 +149,44 @@
             </div>
 
             <!-- Origin & Destination with Swap -->
-            <div class="space-y-3 relative">
-              <div>
-                <div class="flex justify-between items-center mb-1.5">
-                  <label class="mono text-[11px] font-bold uppercase tracking-wider text-gray-600">
-                    FROM (KOTA ASAL)
-                  </label>
-                  <span id="badge-from-code" class="mono text-xs font-extrabold text-[#0738A8] bg-blue-100 px-2 py-0.5 rounded">SRG</span>
-                </div>
-                <input
-  type="text"
-  id="input-from"
-  list="indonesia-cities"
-  value="Semarang (SRG)"
-  placeholder="Ketik nama kota asal..."
-  required
-  class="w-full bg-white border-2 border-gray-300 focus:border-[#0738A8] rounded-xl px-4 py-3 text-gray-900 font-semibold text-sm outline-none transition"/>
+            <!-- Origin & Destination with Swap -->
+<div class="space-y-3 relative">
+  <div>
+    <div class="flex justify-between items-center mb-1.5">
+      <label class="mono text-[11px] font-bold uppercase tracking-wider text-gray-600">
+        FROM (KOTA ASAL)
+      </label>
+      <span id="badge-from-code" class="mono text-xs font-extrabold text-[#0738A8] bg-blue-100 px-2 py-0.5 rounded">SRG</span>
+    </div>
+    <select
+      id="input-from"
+      required
+      class="w-full bg-white border-2 border-gray-300 focus:border-[#0738A8] rounded-xl px-4 py-3 text-gray-900 font-semibold text-sm outline-none transition">
+    </select>
+  </div>
+
+  <!-- Swap Button -->
+  <div class="flex justify-center -my-1">
+    <button type="button" onclick="swapCities()" title="Tukar Kota" class="bg-white hover:bg-blue-50 text-[#0738A8] border border-gray-300 rounded-full p-2 shadow-sm transition active:scale-95">
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/></svg>
+    </button>
+  </div>
+
+  <div>
+    <div class="flex justify-between items-center mb-1.5">
+      <label class="mono text-[11px] font-bold uppercase tracking-wider text-gray-600">
+        TO (KOTA TUJUAN)
+      </label>
+      <span id="badge-to-code" class="mono text-xs font-extrabold text-[#0738A8] bg-blue-100 px-2 py-0.5 rounded">SOC</span>
+    </div>
+    <select
+      id="input-to"
+      required
+      class="w-full bg-white border-2 border-gray-300 focus:border-[#0738A8] rounded-xl px-4 py-3 text-gray-900 font-semibold text-sm outline-none transition">
+    </select>
+  </div>
+</div>
+
 
 
               <!-- Swap Button -->
@@ -573,6 +595,34 @@
 
   <!-- Datalist Kota/Kabupaten di Indonesia -->
   <datalist id="indonesia-cities"></datalist>
+window.addEventListener("DOMContentLoaded", () => {
+  populateCitySelects();
+  setDefaultDateTime();
+  document.getElementById("input-from").addEventListener("change", () => updateCityBadge("from"));
+  document.getElementById("input-to").addEventListener("change", () => updateCityBadge("to"));
+  document.getElementById("checkin-form").addEventListener("submit", handleCheckinSubmit);
+});
+
+function populateCitySelects() {
+  const fromSelect = document.getElementById("input-from");
+  const toSelect = document.getElementById("input-to");
+
+  INDONESIA_CITIES.forEach(c => {
+    const label = `${c.name} (${c.code})`;
+    
+    const optFrom = document.createElement("option");
+    optFrom.value = label;
+    optFrom.textContent = label;
+    if (c.code === "SRG") optFrom.selected = true; // Default Semarang
+    fromSelect.appendChild(optFrom);
+
+    const optTo = document.createElement("option");
+    optTo.value = label;
+    optTo.textContent = label;
+    if (c.code === "SOC") optTo.selected = true; // Default Solo
+    toSelect.appendChild(optTo);
+  });
+}
 
   <script>
     const INDONESIA_CITIES = [
